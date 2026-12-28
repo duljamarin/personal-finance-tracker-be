@@ -2,10 +2,10 @@ package com.marin.dulja.personalfinancetrackerbe.security.auth;
 
 public class AuthResponse {
 
-    private String username;
-    private String accessToken;
-    private String refreshToken;
-    private long expiresIn;
+    private final String username;
+    private final String accessToken;
+    private final String refreshToken;
+    private final long expiresIn;
 
     public AuthResponse(String username, String accessToken, String refreshToken, long expiresIn) {
         this.username = username;
