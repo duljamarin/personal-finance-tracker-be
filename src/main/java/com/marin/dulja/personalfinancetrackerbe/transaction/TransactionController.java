@@ -17,7 +17,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/transactions")
-@PreAuthorize("isAuthenticated()")
 public class TransactionController {
 
     private static final Logger log = LoggerFactory.getLogger(TransactionController.class);
@@ -29,7 +28,6 @@ public class TransactionController {
     }
 
     @GetMapping
-    @PreAuthorize("isAuthenticated()")
     public List<TransactionResponse> list(@AuthenticationPrincipal CustomUserDetails userDetails,
                                       @RequestParam(value = "categoryId", required = false) UUID categoryId,
                                       @RequestParam(value = "type", required = false) String type) {
@@ -39,14 +37,12 @@ public class TransactionController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
     public TransactionResponse getOne(@PathVariable UUID id,
                                       @AuthenticationPrincipal CustomUserDetails userDetails) {
         return service.getOne(id, userDetails.getUserId());
     }
 
     @PostMapping
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<TransactionResponse> create(@Valid @RequestBody TransactionRequest req,
                                                       @AuthenticationPrincipal CustomUserDetails userDetails) {
         TransactionResponse saved = service.create(req, userDetails.getUserId());

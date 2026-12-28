@@ -25,13 +25,11 @@ public class CategoryController {
     }
 
     @GetMapping
-    @PreAuthorize("isAuthenticated()")
     public List<CategoryResponse> list(@AuthenticationPrincipal CustomUserDetails userDetails) {
         return service.list(userDetails.getUserId());
     }
 
     @PostMapping
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<CategoryResponse> create(@Valid @RequestBody CategoryRequest req,
                                                    @AuthenticationPrincipal CustomUserDetails userDetails) {
         CategoryResponse saved = service.create(req, userDetails.getUserId());
@@ -39,7 +37,6 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
     public CategoryResponse update(@PathVariable UUID id,
                                    @Valid @RequestBody CategoryRequest req,
                                    @AuthenticationPrincipal CustomUserDetails userDetails) {
@@ -47,7 +44,6 @@ public class CategoryController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Void> delete(@PathVariable UUID id,
                                        @AuthenticationPrincipal CustomUserDetails userDetails) {
         service.delete(id, userDetails.getUserId());
